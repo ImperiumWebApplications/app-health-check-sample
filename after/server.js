@@ -15,6 +15,11 @@ const wholeNumber = (v) => (/^\d{1,9}$/.test(String(v)) ? Number(v) : null);
 export function createApp({ db, webDir, webhookSecret, log = console.error }) {
   const app = express();
   app.disable('x-powered-by');
+  // Only our own files may run or load, and no other site may show this page inside theirs.
+  app.use((req, res, next) => {
+    res.set({ 'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'X-Content-Type-Options': 'nosniff' });
+    next();
+  });
   app.use(express.json({ limit: '20kb', verify: (req, res, buf) => { req.rawBody = buf; } }));
   app.use(express.static(webDir));
 

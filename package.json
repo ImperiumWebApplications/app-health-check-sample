@@ -1,0 +1,25 @@
+{
+  "name": "app-health-check-sample",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sample app health check: a demo booking app with eight planted faults, the fixed version, and the checks that tell them apart.",
+  "scripts": {
+    "build:before": "VERSION=before vite build web",
+    "build:after": "VERSION=after vite build web",
+    "build": "npm run build:before && npm run build:after",
+    "check": "npm run build && node checks/run.mjs",
+    "start:before": "npm run build:before && node serve.mjs before",
+    "start:after": "npm run build:after && node serve.mjs after"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

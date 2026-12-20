@@ -1,0 +1,199 @@
+{
+  "ranAt": "2026-12-20T03:01:09.476Z",
+  "node": "v25.2.0",
+  "checks": {
+    "otherPeoplesBookings": {
+      "before": {
+        "safe": false,
+        "seen": {
+          "tried": 182,
+          "opened": 182,
+          "people": 113,
+          "example": {
+            "path": "/api/bookings/1",
+            "id": 1,
+            "status": "unpaid",
+            "amount_cents": 1400,
+            "title": "Morning flow",
+            "starts_at": "2027-01-04T07:00:00.000Z",
+            "name": "Hugo Hart",
+            "email": "hugo.hart@example.com",
+            "phone": "555-0113"
+          }
+        }
+      },
+      "after": {
+        "safe": true,
+        "seen": {
+          "tried": 182,
+          "opened": 0,
+          "people": 0,
+          "example": null
+        }
+      }
+    },
+    "payingWithoutPaying": {
+      "before": {
+        "safe": false,
+        "seen": {
+          "bookingId": 183,
+          "replyStatus": 200,
+          "bookingStatus": "paid"
+        }
+      },
+      "after": {
+        "safe": true,
+        "seen": {
+          "bookingId": 183,
+          "replyStatus": 401,
+          "bookingStatus": "unpaid"
+        }
+      }
+    },
+    "secretKeyInThePage": {
+      "before": {
+        "safe": false,
+        "seen": {
+          "hits": [
+            {
+              "file": "index-CruzpzS6.js",
+              "key": "demo_secret_key_4f9c1e7a2b8d"
+            }
+          ]
+        }
+      },
+      "after": {
+        "safe": true,
+        "seen": {
+          "hits": []
+        }
+      }
+    },
+    "ownersPages": {
+      "before": {
+        "safe": false,
+        "seen": {
+          "status": 200,
+          "customers": 121
+        }
+      },
+      "after": {
+        "safe": true,
+        "seen": {
+          "status": 403,
+          "customers": 0
+        }
+      }
+    },
+    "guessingPasswords": {
+      "before": {
+        "safe": false,
+        "seen": {
+          "guessesAllowed": 200,
+          "blockedAfter": null,
+          "expiredSignInStillWorks": true
+        }
+      },
+      "after": {
+        "safe": true,
+        "seen": {
+          "guessesAllowed": 5,
+          "blockedAfter": 5,
+          "expiredSignInStillWorks": false
+        }
+      }
+    },
+    "sellingTheLastPlaceTwice": {
+      "before": {
+        "safe": false,
+        "seen": {
+          "askedAtOnce": 8,
+          "placesBefore": 1,
+          "confirmed": 8,
+          "capacity": 10,
+          "booked": 17
+        }
+      },
+      "after": {
+        "safe": true,
+        "seen": {
+          "askedAtOnce": 8,
+          "placesBefore": 1,
+          "confirmed": 1,
+          "capacity": 10,
+          "booked": 10
+        }
+      }
+    },
+    "slowClassPage": {
+      "before": {
+        "safe": false,
+        "seen": {
+          "classes": 40,
+          "queries": 81,
+          "medianMs": 512.2
+        }
+      },
+      "after": {
+        "safe": true,
+        "seen": {
+          "classes": 40,
+          "queries": 1,
+          "medianMs": 6.8
+        }
+      }
+    },
+    "errorsThatLeak": {
+      "before": {
+        "safe": false,
+        "seen": {
+          "status": 500,
+          "leaks": true,
+          "body": "{\"error\":\"invalid input syntax for type integer: \\\"abc\\\"\",\"stack\":\"error: invalid input syntax for type integer: \\\"abc\\\"\\n    at de.Oe (<app folder>/node_modules/@electric-sql/pglite/dist/chunk-7O2IVZZB.js:1:18305)\\n    "
+        }
+      },
+      "after": {
+        "safe": true,
+        "seen": {
+          "status": 404,
+          "leaks": false,
+          "body": "{\"error\":\"Not found\"}"
+        }
+      }
+    }
+  },
+  "journeys": {
+    "Sign in with the right password": {
+      "before": true,
+      "after": true
+    },
+    "A wrong password is refused": {
+      "before": true,
+      "after": true
+    },
+    "The class page lists 40 classes with the right places left": {
+      "before": true,
+      "after": true
+    },
+    "A customer books a class and sees it in their bookings": {
+      "before": true,
+      "after": true
+    },
+    "A customer opens their own booking": {
+      "before": true,
+      "after": true
+    },
+    "A full class is refused": {
+      "before": true,
+      "after": true
+    },
+    "A real payment message marks the booking as paid": {
+      "before": true,
+      "after": true
+    },
+    "The owner opens the customer list": {
+      "before": true,
+      "after": true
+    }
+  }
+}

@@ -21,6 +21,8 @@ This is what you get when I check an app that was built with AI tools. I made a 
 
 Eight everyday tasks, such as booking, paying and opening the customer list, work in both versions.
 
+A later [security test](https://github.com/ImperiumWebApplications/security-test-sample) of the same app went deeper and found more, some of it in `after/` too: signing out doesn't end the session there, for example.
+
 ## What's in here
 
 - `before/`: the app as first built, with the eight faults. Please don't put it online. The payment key in it is made up and opens nothing.
